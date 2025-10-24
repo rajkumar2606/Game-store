@@ -1,0 +1,1604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameStore - Your Ultimate Gaming Destination</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* CSS Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #3a86ff;
+            --secondary: #8338ec;
+            --accent: #ff006e;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #38b000;
+            --warning: #ff9e00;
+            --danger: #d90429;
+            --gray: #6c757d;
+            --light-gray: #e9ecef;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .logo i {
+            color: var(--accent);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 8px 12px;
+            border-radius: 20px;
+        }
+
+        nav a:hover, nav a.active {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .user-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .search-container {
+            position: relative;
+        }
+
+        .search-container input {
+            padding: 10px 15px 10px 40px;
+            border: none;
+            border-radius: 20px;
+            width: 250px;
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .search-container input:focus {
+            outline: none;
+            background-color: rgba(255, 255, 255, 0.3);
+            width: 300px;
+        }
+
+        .search-container i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: white;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            padding: 8px 15px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .user-profile:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .avatar {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background-color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* Main Content Styles */
+        main {
+            min-height: calc(100vh - 140px);
+            padding: 30px 0;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Home Page Styles */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+            border-radius: 15px;
+            margin-bottom: 40px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background-color: #e0005e;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--light-gray);
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .game-card {
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .game-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .game-image {
+            height: 180px;
+            background-color: var(--light-gray);
+            background-size: cover;
+            background-position: center;
+        }
+
+        .game-info {
+            padding: 20px;
+        }
+
+        .game-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .game-description {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .game-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .game-rating {
+            color: var(--warning);
+            font-weight: 600;
+        }
+
+        .game-price {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .install-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .install-btn:hover {
+            background-color: #2a75e6;
+        }
+
+        .install-btn.installed {
+            background-color: var(--success);
+        }
+
+        .categories {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            overflow-x: auto;
+            padding: 10px 0;
+        }
+
+        .category {
+            padding: 10px 20px;
+            background-color: white;
+            border-radius: 30px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .category:hover, .category.active {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        /* Login Page Styles */
+        .login-container {
+            max-width: 400px;
+            margin: 50px auto;
+            background-color: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .login-container h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--primary);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--light-gray);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(58, 134, 255, 0.2);
+        }
+
+        .login-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .forgot-password {
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .login-btn:hover {
+            background-color: #2a75e6;
+        }
+
+        .signup-link {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 0.9rem;
+        }
+
+        .signup-link a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        /* Game Details Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 50px auto;
+            max-width: 800px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-header {
+            padding: 20px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h2 {
+            font-size: 1.8rem;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .modal-body {
+            padding: 25px;
+        }
+
+        .game-details {
+            display: flex;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .game-details-image {
+            flex: 0 0 300px;
+            height: 200px;
+            border-radius: 10px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .game-details-info {
+            flex: 1;
+        }
+
+        .game-details-title {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .game-details-description {
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+
+        .game-details-meta {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .meta-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .meta-value {
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+
+        .meta-label {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        .modal-install-btn {
+            padding: 12px 30px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .modal-install-btn:hover {
+            background-color: #2a75e6;
+        }
+
+        .modal-install-btn.installed {
+            background-color: var(--success);
+        }
+
+        /* Installation Animation */
+        .installation-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            color: white;
+        }
+
+        .installation-content {
+            text-align: center;
+            max-width: 500px;
+            padding: 30px;
+        }
+
+        .installation-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .installation-progress {
+            width: 100%;
+            height: 10px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .installation-progress-bar {
+            height: 100%;
+            background-color: var(--primary);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .installation-text {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        /* My Games Page */
+        .my-games-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .installed-games-count {
+            font-size: 1.2rem;
+            color: var(--gray);
+        }
+
+        .my-games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .my-game-card {
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .my-game-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .my-game-image {
+            height: 150px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .my-game-info {
+            padding: 15px;
+        }
+
+        .my-game-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .my-game-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .play-btn {
+            background-color: var(--success);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .play-btn:hover {
+            background-color: #2f9e00;
+        }
+
+        .uninstall-btn {
+            background-color: var(--danger);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .uninstall-btn:hover {
+            background-color: #c00324;
+        }
+
+        /* About and Contact Pages */
+        .about-content, .contact-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+        }
+
+        .about-content h2, .contact-content h2 {
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .about-content p, .contact-content p {
+            margin-bottom: 15px;
+            line-height: 1.7;
+        }
+
+        .contact-form {
+            margin-top: 30px;
+        }
+
+        /* Footer Styles */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 40px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 40px;
+            height: 3px;
+            background-color: var(--primary);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column a {
+            color: var(--light-gray);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-column a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background-color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: var(--light-gray);
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav ul {
+                gap: 15px;
+            }
+
+            .search-container input {
+                width: 200px;
+            }
+
+            .search-container input:focus {
+                width: 250px;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .game-details {
+                flex-direction: column;
+            }
+
+            .game-details-image {
+                flex: 0 0 200px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .games-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+
+            .hero {
+                padding: 50px 0;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .modal-content {
+                margin: 20px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .search-container input {
+                width: 180px;
+            }
+
+            .search-container input:focus {
+                width: 200px;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .games-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .my-games-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-gamepad"></i>
+                    <span>GameStore</span>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#" class="nav-link active" data-page="home">Home</a></li>
+                        <li><a href="#" class="nav-link" data-page="categories">Categories</a></li>
+                        <li><a href="#" class="nav-link" data-page="my-games">My Games</a></li>
+                        <li><a href="#" class="nav-link" data-page="about">About</a></li>
+                        <li><a href="#" class="nav-link" data-page="contact">Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="user-actions">
+                    <div class="search-container">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="search-input" placeholder="Search games...">
+                    </div>
+                    <div class="user-profile" id="user-profile">
+                        <div class="avatar">JS</div>
+                        <span>John Smith</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <div class="container">
+            <!-- Home Page -->
+            <section id="home" class="page active">
+                <div class="hero">
+                    <h1>Discover Amazing Games</h1>
+                    <p>Explore thousands of games across all genres. From action-packed adventures to mind-bending puzzles, find your next favorite game today!</p>
+                    <a href="#" class="btn">Browse Games</a>
+                </div>
+
+                <h2 class="section-title">Featured Games</h2>
+                <div class="games-grid" id="featured-games">
+                    <!-- Featured games will be populated by JavaScript -->
+                </div>
+
+                <h2 class="section-title">Popular Categories</h2>
+                <div class="categories">
+                    <div class="category active" data-category="all">All</div>
+                    <div class="category" data-category="action">Action</div>
+                    <div class="category" data-category="adventure">Adventure</div>
+                    <div class="category" data-category="puzzle">Puzzle</div>
+                    <div class="category" data-category="racing">Racing</div>
+                    <div class="category" data-category="sports">Sports</div>
+                    <div class="category" data-category="strategy">Strategy</div>
+                    <div class="category" data-category="rpg">RPG</div>
+                </div>
+
+                <div class="games-grid" id="all-games">
+                    <!-- All games will be populated by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Categories Page -->
+            <section id="categories" class="page">
+                <h2 class="section-title">Game Categories</h2>
+                <div class="categories">
+                    <div class="category active" data-category="all">All Games</div>
+                    <div class="category" data-category="action">Action</div>
+                    <div class="category" data-category="adventure">Adventure</div>
+                    <div class="category" data-category="puzzle">Puzzle</div>
+                    <div class="category" data-category="racing">Racing</div>
+                    <div class="category" data-category="sports">Sports</div>
+                    <div class="category" data-category="strategy">Strategy</div>
+                    <div class="category" data-category="rpg">RPG</div>
+                </div>
+
+                <div class="games-grid" id="category-games">
+                    <!-- Category games will be populated by JavaScript -->
+                </div>
+            </section>
+
+            <!-- My Games Page -->
+            <section id="my-games" class="page">
+                <div class="my-games-header">
+                    <h2 class="section-title">My Games</h2>
+                    <div class="installed-games-count">Installed: <span id="installed-count">0</span> games</div>
+                </div>
+                <div class="my-games-grid" id="my-games-grid">
+                    <!-- My games will be populated by JavaScript -->
+                </div>
+            </section>
+
+            <!-- About Page -->
+            <section id="about" class="page">
+                <div class="about-content">
+                    <h2>About GameStore</h2>
+                    <p>Welcome to GameStore, your ultimate destination for discovering and downloading amazing games across all platforms. We're passionate about gaming and committed to providing the best experience for gamers worldwide.</p>
+                    <p>Founded in 2023, GameStore has quickly become one of the most trusted platforms for gamers to find, download, and play their favorite games. Our curated collection includes titles from indie developers to major studios, ensuring there's something for everyone.</p>
+                    <p>Our mission is to create a vibrant gaming community where players can discover new experiences, connect with fellow gamers, and enjoy seamless access to their favorite titles across all their devices.</p>
+                    <h3>Our Values</h3>
+                    <ul>
+                        <li><strong>Quality:</strong> We carefully curate our game library to ensure only the best experiences.</li>
+                        <li><strong>Accessibility:</strong> Games should be available to everyone, everywhere.</li>
+                        <li><strong>Community:</strong> We believe in the power of gaming to bring people together.</li>
+                        <li><strong>Innovation:</strong> We're always looking for new ways to enhance the gaming experience.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Contact Page -->
+            <section id="contact" class="page">
+                <div class="contact-content">
+                    <h2>Contact Us</h2>
+                    <p>We'd love to hear from you! Whether you have a question, suggestion, or need support, our team is here to help.</p>
+                    <div class="contact-form">
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" placeholder="Enter your name">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" placeholder="Enter your email">
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" placeholder="Enter subject">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" rows="5" placeholder="Enter your message" style="width: 100%; padding: 12px 15px; border: 1px solid #e9ecef; border-radius: 8px; font-size: 1rem;"></textarea>
+                        </div>
+                        <button class="btn">Send Message</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Login Modal -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Login to GameStore</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="login-container">
+                    <form id="login-form">
+                        <div class="form-group">
+                            <label for="login-email">Email Address</label>
+                            <input type="email" id="login-email" placeholder="Enter your email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password">Password</label>
+                            <input type="password" id="login-password" placeholder="Enter your password" required>
+                        </div>
+                        <div class="login-options">
+                            <div class="remember-me">
+                                <input type="checkbox" id="remember">
+                                <label for="remember">Remember me</label>
+                            </div>
+                            <a href="#" class="forgot-password">Forgot password?</a>
+                        </div>
+                        <button type="submit" class="login-btn">Login</button>
+                        <div class="signup-link">
+                            Don't have an account? <a href="#">Sign up now</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Details Modal -->
+    <div id="game-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-game-title">Game Title</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="game-details">
+                    <div class="game-details-image" id="modal-game-image"></div>
+                    <div class="game-details-info">
+                        <h3 class="game-details-title" id="modal-game-full-title">Game Full Title</h3>
+                        <p class="game-details-description" id="modal-game-description">Game description will appear here.</p>
+                        <div class="game-details-meta">
+                            <div class="meta-item">
+                                <div class="meta-value" id="modal-game-rating">4.5</div>
+                                <div class="meta-label">Rating</div>
+                            </div>
+                            <div class="meta-item">
+                                <div class="meta-value" id="modal-game-size">1.2 GB</div>
+                                <div class="meta-label">Size</div>
+                            </div>
+                            <div class="meta-item">
+                                <div class="meta-value" id="modal-game-downloads">10M+</div>
+                                <div class="meta-label">Downloads</div>
+                            </div>
+                        </div>
+                        <button class="modal-install-btn" id="modal-install-btn">Install</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Installation Animation -->
+    <div id="installation-overlay" class="installation-overlay">
+        <div class="installation-content">
+            <div class="installation-icon">
+                <i class="fas fa-download"></i>
+            </div>
+            <div class="installation-text" id="installation-text">Preparing to install...</div>
+            <div class="installation-progress">
+                <div class="installation-progress-bar" id="installation-progress-bar"></div>
+            </div>
+            <div id="installation-percentage">0%</div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>GameStore</h3>
+                    <p>Your ultimate destination for discovering and downloading amazing games across all platforms.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">Categories</a></li>
+                        <li><a href="#">My Games</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">FAQs</a></li>
+                        <li><a href="#">System Requirements</a></li>
+                        <li><a href="#">Refund Policy</a></li>
+                        <li><a href="#">Contact Support</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                        <li><a href="#">EULA</a></li>
+                        <li><a href="#">Copyright</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2023 GameStore. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Game Data
+        const games = [
+            // Action Games (10)
+            { id: 1, title: "Shadow Strike", category: "action", rating: 4.7, size: "1.2 GB", downloads: "10M+", price: "Free", installed: false, image: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80", description: "Experience intense combat in this action-packed FPS game with stunning graphics and immersive gameplay." },
+            { id: 2, title: "Cyber Warriors", category: "action", rating: 4.5, size: "2.1 GB", downloads: "5M+", price: "$4.99", installed: false, image: "https://images.unsplash.com/photo-1511512578047-dfb367046420?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80", description: "Futuristic combat game with advanced weapons and cyber-enhanced characters." },
+            { id: 3, title: "Battle Royale", category: "action", rating: 4.8, size: "3.5 GB", downloads: "50M+", price: "Free", installed: false, image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80", description: "Join the ultimate battle royale experience with 100 players fighting to be the last one standing." },
+            { id: 4, title: "Zombie Apocalypse", category: "action", rating: 4.3, size: "1.8 GB", downloads: "8M+", price: "$2.99", installed: false, image: "https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80", description: "Survive the zombie horde in this intense survival action game with realistic graphics." },
+            { id: 5, title: "Stealth Assassin", category: "action", rating: 4.6, size: "2.3 GB", downloads: "12M+", price: "$5.99", installed: false, image: "https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80", description: "Become the ultimate assassin in this stealth-based action game with complex missions." },
+            { id: 6, title: "Space Marines", category: "action", rating: 4.4, size: "2.7 GB", downloads: "7M+", price: "$3.99", installed: false, image: "https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80", description: "Fight alien invaders in this sci-fi action shooter with epic space battles." },
+            { id: 7, title: "Dragon Slayer", category: "action", rating: 4.2, size: "1.5 GB", downloads: "6M+", price: "Free", installed: false, image: "https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80", description: "Epic fantasy action game with dragons, magic, and sword combat." },
+            { id: 8, title: "Street Fighter X", category: "action", rating: 4.9, size: "1.9 GB", downloads: "15M+", price: "$6.99", installed: false, image: "https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80", description: "The ultimate fighting game with iconic characters and intense combat." },
+            { id: 9, title: "Ninja Shadow", category: "action", rating: 4.5, size: "1.4 GB", downloads: "9M+", price: "$2.49", installed: false, image: "https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80", description: "Master the way of the ninja in this fast-paced action game with stealth elements." },
+            { id: 10, title: "Warzone", category: "action", rating: 4.7, size: "4.2 GB", downloads: "25M+", price: "Free", installed: false, image: "https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80", description: "Massive multiplayer military shooter with realistic combat and large-scale battles." },
+
+            // Adventure Games (10)
+            { id: 11, title: "Lost Kingdom", category: "adventure", rating: 4.6, size: "2.5 GB", downloads: "8M+", price: "$7.99", installed: false, image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80", description: "Explore a mysterious ancient kingdom in this epic adventure game with puzzles and exploration." },
+            { id: 12, title: "Ocean Explorer", category: "adventure", rating: 4.3, size: "1.8 GB", downloads: "5M+", price: "$3.99", installed: false, image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80", description: "Dive into the depths of the ocean and discover hidden treasures and mysterious creatures." },
+            { id: 13, title: "Mystic Forest", category: "adventure", rating: 4.4, size: "1.6 GB", downloads: "6M+", price: "Free", installed: false, image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80", description: "Journey through an enchanted forest filled with magical creatures and ancient secrets." },
+            { id: 14, title: "Time Traveler", category: "adventure", rating: 4.7, size: "2.9 GB", downloads: "9M+", price: "$8.99", installed: false, image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80", description: "Travel through different historical eras in this mind-bending adventure game." },
+            { id: 15, title: "Desert Quest", category: "adventure", rating: 4.2, size: "1.3 GB", downloads: "4M+", price: "$2.99", installed: false, image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80", description: "Embark on an epic journey across vast deserts in search of ancient artifacts." },
+            { id: 16, title: "Sky Islands", category: "adventure", rating: 4.5, size: "2.2 GB", downloads: "7M+", price: "$5.99", installed: false, image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80", description: "Explore floating islands in the sky in this breathtaking adventure game." },
+            { id: 17, title: "Underground City", category: "adventure", rating: 4.3, size: "1.9 GB", downloads: "5M+", price: "$4.49", installed: false, image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80", description: "Discover a hidden civilization deep beneath the earth's surface." },
+            { id: 18, title: "Pirate's Treasure", category: "adventure", rating: 4.6, size: "2.4 GB", downloads: "8M+", price: "$6.99", installed: false, image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80", description: "Sail the seven seas in search of legendary pirate treasure." },
+            { id: 19, title: "Mountain Expedition", category: "adventure", rating: 4.1, size: "1.7 GB", downloads: "3M+", price: "Free", installed: false, image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80", description: "Climb the world's highest peaks in this challenging adventure game." },
+            { id: 20, title: "Dream World", category: "adventure", rating: 4.8, size: "3.1 GB", downloads: "10M+", price: "$9.99", installed: false, image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80", description: "Explore a surreal world created from dreams and imagination." },
+
+            // Puzzle Games (10)
+            { id: 21, title: "Mind Bender", category: "puzzle", rating: 4.5, size: "450 MB", downloads: "15M+", price: "Free", installed: false, image: "https://images.unsplash.com/photo-1612036782180-6f0b6cd846fe?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80", description: "Challenge your brain with hundreds of mind-bending puzzles and logic games." },
+            { id: 22, title: "Color Match", category: "puzzle", rating: 4.2, size: "320 MB", downloads: "12M+", price: "Free", installed: false, image: "https://images.unsplash.com/photo-1612036782180-6f0b6cd846fe?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80", description: "Match colors and patterns in this addictive puzzle game with hundreds of levels." },
+            { id: 23, title: "Number Cruncher", category: "puzzle", rating: 4.4, size: "280 MB", downloads: "8M+", price: "$1.99", installed: false, image: "https://images.unsplash.com/photo-1612036782180-6f0b6cd846fe?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80", description: "Solve mathematical puzzles and number games to train your brain." },
+            { id: 24, title: "Word Wizard", category: "puzzle", rating: 4.6, size: "350 MB", downloads: "10M+", price: "Free", installed: false, image: "https://images.unsplash.com/photo-1612036782180-6f0b6cd846fe?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80", description: "Expand your vocabulary with this challenging word puzzle game." },
+            { id: 25, title: "Logic Master", category: "puzzle", rating: 4.7, size: "520 MB", downloads: "7M+", price: "$2.99", installed: false, image: "https://images.unsplash.com/photo-1612036782180-6f0b6cd846fe?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80", description: "Test your logical thinking with complex puzzles and riddles." },
+            { id: 26, title: "Pattern Puzzle", category: "puzzle", rating: 4.3, size: "410 MB", downloads: "9M+", price: "Free", installed: false, image: "https://images.unsplash.com/photo-1612036782180-6f0b6cd846fe?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80", description: "Recognize and complete patterns in this visually appealing puzzle game." },
+            { id: 27, title: "Memory Challenge", category: "puzzle", rating: 4.5, size: "380 MB", downloads: "11M+", price: "$0.99", installed: false, image: "https://images.unsplash.com/photo-1612036782180-6f0b6cd846fe?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80", description: "Improve your memory with various memory training games and exercises." },
+            { id: 28, title: "Block Builder", category: "puzzle", rating: 4.4, size: "290 MB", downloads: "6M+", price: "Free", installed: false, image: "https://images.unsplash.com/photo-1612036782180-6f0b6cd846fe?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80", description: "Arrange blocks to complete patterns in this relaxing puzzle game." },
+            { id: 29, title: "Sudoku Master", category: "puzzle", rating: 4.6, size: "240 MB", downloads: "14M+", price: "Free", installed: false, image: "https://images.unsplash.com/photo-1612036782180-6f0b6cd846fe?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80", description: "The ultimate Sudoku experience with thousands of puzzles at different difficulty levels." },
+            { id: 30, title: "Physics Puzzle", category: "puzzle", rating: 4.3, size: "670 MB", downloads: "5M+", price: "$1.49", installed: false, image: "https://images.unsplash.com/photo-1612036782180-6f0b6cd846fe?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80", description: "Solve puzzles using real-world physics in this innovative game." },
+
+            // Racing Games (10)
+            { id: 31, title: "Speed Demons", category: "racing", rating: 4.7, size: "2.8 GB", downloads: "20M+", price: "Free", installed: false, image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80", description: "Experience high-speed racing with realistic physics and stunning graphics." },
+            { id: 32, title: "Drift Masters", category: "racing", rating: 4.5, size: "2.3 GB", downloads: "12M+", price: "$4.99", installed: false, image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80", description: "Master the art of drifting in this exciting racing game with customizable cars." },
+            { id: 33, title: "Offroad Adventure", category: "racing", rating: 4.4, size: "3.1 GB", downloads: "9M+", price: "$5.99", installed: false, image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80", description: "Tackle challenging offroad tracks in powerful 4x4 vehicles." },
+            { id: 34, title: "Formula Racer", category: "racing", rating: 4.8, size: "4.2 GB", downloads: "15M+", price: "$7.99", installed: false, image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80", description: "Experience the thrill of Formula 1 racing with authentic cars and tracks." },
+            { id: 35, title: "Motorcycle Madness", category: "racing", rating: 4.3, size: "2.5 GB", downloads: "7M+", price: "$3.99", installed: false, image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80", description: "Race powerful motorcycles on challenging tracks around the world." },
+            { id: 36, title: "City Traffic", category: "racing", rating: 4.2, size: "1.9 GB", downloads: "8M+", price: "Free", installed: false, image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80", description: "Navigate through busy city streets in this realistic traffic racing game." },
+            { id: 37, title: "Drag Racing", category: "racing", rating: 4.6, size: "1.7 GB", downloads: "11M+", price: "$2.99", installed: false, image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80", description: "Build and tune your drag racing car for the ultimate quarter-mile challenge." },
+            { id: 38, title: "Rally Championship", category: "racing", rating: 4.5, size: "3.3 GB", downloads: "10M+", price: "$6.49", installed: false, image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80", description: "Compete in the world rally championship with realistic physics and weather conditions." },
+            { id: 39, title: "Arcade Racer", category: "racing", rating: 4.4, size: "1.5 GB", downloads: "13M+", price: "Free", installed: false, image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80", description: "Fun and fast-paced arcade racing with power-ups and crazy tracks." },
+            { id: 40, title: "Vintage Racers", category: "racing", rating: 4.3, size: "2.1 GB", downloads: "6M+", price: "$4.49", installed: false, image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80", description: "Race classic vintage cars on historical tracks from different eras." },
+
+            // Sports Games (10)
+            { id: 41, title: "Soccer Stars", category: "sports", rating: 4.6, size: "3.2 GB", downloads: "25M+", price: "Free", installed: false, image: "https://images.unsplash.com/photo-1575361204480-aadea25e6e68?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80", description: "The ultimate soccer experience with realistic gameplay and official teams." },
+            { id: 42, title: "Basketball Pro", category: "sports", rating: 4.5, size: "2.8 GB", downloads: "15M+", price: "$5.99", installed: false, image: "https://images.unsplash.com/photo-1575361204480-aadea25e6e68?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80", description: "Dunk and shoot your way to victory in this realistic basketball simulation." },
+            { id: 43, title: "Tennis Champion", category: "sports", rating: 4.4, size: "2.4 GB", downloads: "8M+", price: "$4.99", installed: false, image: "https://images.unsplash.com/photo-1575361204480-aadea25e6e68?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80", description: "Become a tennis champion with realistic physics and professional players." },
+            { id: 44, title: "Golf Masters", category: "sports", rating: 4.7, size: "3.5 GB", downloads: "12M+", price: "$6.99", installed: false, image: "https://images.unsplash.com/photo-1575361204480-aadea25e6e68?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80", description: "Play on world-famous golf courses with realistic ball physics and weather conditions." },
+            { id: 45, title: "Boxing Legends", category: "sports", rating: 4.3, size: "2.1 GB", downloads: "7M+", price: "$3.99", installed: false, image: "https://images.unsplash.com/photo-1575361204480-aadea25e6e68?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80", description: "Step into the ring with boxing legends in this intense fighting game." },
+            { id: 46, title: "Snowboard Extreme", category: "sports", rating: 4.5, size: "2.9 GB", downloads: "9M+", price: "$5.49", installed: false, image: "https://images.unsplash.com/photo-1575361204480-aadea25e6e68?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80", description: "Perform extreme snowboard tricks on challenging mountain slopes." },
+            { id: 47, title: "Skate Park", category: "sports", rating: 4.4, size: "2.6 GB", downloads: "10M+", price: "Free", installed: false, image: "https://images.unsplash.com/photo-1575361204480-aadea25e6e68?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80", description: "Master skateboarding tricks in various skate parks around the world." },
+            { id: 48, title: "Baseball Pro", category: "sports", rating: 4.2, size: "2.3 GB", downloads: "6M+", price: "$4.49", installed: false, image: "https://images.unsplash.com/photo-1575361204480-aadea25e6e68?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80", description: "Hit home runs and make incredible catches in this baseball simulation." },
+            { id: 49, title: "Swimming Champion", category: "sports", rating: 4.1, size: "1.8 GB", downloads: "5M+", price: "$2.99", installed: false, image: "https://images.unsplash.com/photo-1575361204480-aadea25e6e68?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80", description: "Compete in swimming competitions with realistic water physics." },
+            { id: 50, title: "Extreme Sports", category: "sports", rating: 4.6, size: "3.7 GB", downloads: "11M+", price: "$7.99", installed: false, image: "https://images.unsplash.com/photo-1575361204480-aadea25e6e68?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80", description: "Experience various extreme sports from base jumping to mountain biking." },
+
+            // Strategy Games (10)
+            { id: 51, title: "Empire Builder", category: "strategy", rating: 4.7, size: "2.5 GB", downloads: "8M+", price: "$8.99", installed: false, image: "https://images.unsplash.com/photo-1552820728-8b83bb6b773f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80", description: "Build and manage your own empire from a small village to a mighty civilization." },
+            { id: 52, title: "War Tactics", category: "strategy", rating: 4.5, size: "3.1 GB", downloads: "7M+", price: "$7.49", installed: false, image: "https://images.unsplash.com/photo-1552820728-8b83bb6b773f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80", description: "Command armies and develop strategies to defeat your enemies in epic battles." },
+            { id: 53, title: "Space Command", category: "strategy", rating: 4.6, size: "3.8 GB", downloads: "9M+", price: "$9.99", installed: false, image: "https://images.unsplash.com/photo-1552820728-8b83bb6b773f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80", description: "Build fleets and conquer the galaxy in this epic space strategy game." },
+            { id: 54, title: "Chess Master", category: "strategy", rating: 4.8, size: "850 MB", downloads: "12M+", price: "Free", installed: false, image: "https://images.unsplash.com/photo-1552820728-8b83bb6b773f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80", description: "The ultimate chess experience with AI opponents and online multiplayer." },
+            { id: 55, title: "Tower Defense", category: "strategy", rating: 4.4, size: "1.2 GB", downloads: "15M+", price: "Free", installed: false, image: "https://images.unsplash.com/photo-1552820728-8b83bb6b773f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80", description: "Build defensive towers to stop waves of enemies in this classic strategy game." },
+            { id: 56, title: "Diplomacy", category: "strategy", rating: 4.3, size: "2.7 GB", downloads: "6M+", price: "$6.99", installed: false, image: "https://images.unsplash.com/photo-1552820728-8b83bb6b773f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80", description: "Use diplomacy and cunning to expand your influence across the world." },
+            { id: 57, title: "Resource Manager", category: "strategy", rating: 4.5, size: "2.2 GB", downloads: "8M+", price: "$5.49", installed: false, image: "https://images.unsplash.com/photo-1552820728-8b83bb6b773f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80", description: "Manage resources and build efficient production chains in this economic strategy game." },
+            { id: 58, title: "Ancient Empires", category: "strategy", rating: 4.7, size: "3.3 GB", downloads: "10M+", price: "$8.49", installed: false, image: "https://images.unsplash.com/photo-1552820728-8b83bb6b773f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80", description: "Lead ancient civilizations to glory in this historical strategy game." },
+            { id: 59, title: "Puzzle Strategy", category: "strategy", rating: 4.4, size: "1.5 GB", downloads: "7M+", price: "$3.99", installed: false, image: "https://images.unsplash.com/photo-1552820728-8b83bb6b773f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80", description: "Combine puzzle solving with strategic thinking in this innovative game." },
+            { id: 60, title: "Fantasy Kingdoms", category: "strategy", rating: 4.6, size: "3.6 GB", downloads: "9M+", price: "$7.99", installed: false, image: "https://images.unsplash.com/photo-1552820728-8b83bb6b773f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80", description: "Command fantasy creatures and magical beings in this epic strategy game." },
+
+            // RPG Games (10)
+            { id: 61, title: "Dragon Quest", category: "rpg", rating: 4.8, size: "4.5 GB", downloads: "12M+", price: "$12.99", installed: false, image: "https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80", description: "Embark on an epic quest to save the kingdom from ancient dragons." },
+            { id: 62, title: "Magic Academy", category: "rpg", rating: 4.6, size: "3.8 GB", downloads: "10M+", price: "$9.99", installed: false, image: "https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80", description: "Learn powerful spells and become a master wizard in this magical RPG." },
+            { id: 63, title: "Cyberpunk Chronicles", category: "rpg", rating: 4.7, size: "5.2 GB", downloads: "15M+", price: "$14.99", installed: false, image: "https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80", description: "Explore a dystopian future in this story-driven cyberpunk RPG." },
+            { id: 64, title: "Fantasy Worlds", category: "rpg", rating: 4.5, size: "4.1 GB", downloads: "8M+", price: "$10.99", installed: false, image: "https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80", description: "Create your own hero and explore vast fantasy worlds in this open-world RPG." },
+            { id: 65, title: "Post-Apocalyptic", category: "rpg", rating: 4.4, size: "4.7 GB", downloads: "9M+", price: "$11.99", installed: false, image: "https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80", description: "Survive in a dangerous post-apocalyptic world in this immersive RPG." },
+            { id: 66, title: "Medieval Legends", category: "rpg", rating: 4.6, size: "3.9 GB", downloads: "11M+", price: "$9.49", installed: false, image: "https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80", description: "Become a legendary knight in this medieval fantasy RPG with deep character customization." },
+            { id: 67, title: "Space Odyssey", category: "rpg", rating: 4.7, size: "5.5 GB", downloads: "13M+", price: "$13.99", installed: false, image: "https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80", description: "Explore the galaxy and encounter alien civilizations in this space RPG." },
+            { id: 68, title: "Vampire Chronicles", category: "rpg", rating: 4.5, size: "4.3 GB", downloads: "7M+", price: "$10.49", installed: false, image: "https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80", description: "Embrace the night as a vampire in this dark fantasy RPG." },
+            { id: 69, title: "Samurai Saga", category: "rpg", rating: 4.8, size: "4.8 GB", downloads: "10M+", price: "$12.49", installed: false, image: "https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80", description: "Become a master samurai in feudal Japan in this historically inspired RPG." },
+            { id: 70, title: "Mythical Creatures", category: "rpg", rating: 4.4, size: "4.2 GB", downloads: "8M+", price: "$9.99", installed: false, image: "https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80", description: "Tame and battle mythical creatures in this creature-collection RPG." }
+        ];
+
+        // DOM Elements
+        const pages = document.querySelectorAll('.page');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const searchInput = document.getElementById('search-input');
+        const userProfile = document.getElementById('user-profile');
+        const loginModal = document.getElementById('login-modal');
+        const gameModal = document.getElementById('game-modal');
+        const installationOverlay = document.getElementById('installation-overlay');
+        const installationProgressBar = document.getElementById('installation-progress-bar');
+        const installationPercentage = document.getElementById('installation-percentage');
+        const installationText = document.getElementById('installation-text');
+        const featuredGamesGrid = document.getElementById('featured-games');
+        const allGamesGrid = document.getElementById('all-games');
+        const categoryGamesGrid = document.getElementById('category-games');
+        const myGamesGrid = document.getElementById('my-games-grid');
+        const installedCount = document.getElementById('installed-count');
+        const categories = document.querySelectorAll('.category');
+        const closeModalButtons = document.querySelectorAll('.close-modal');
+        const modalInstallBtn = document.getElementById('modal-install-btn');
+
+        // Current State
+        let currentUser = null;
+        let currentGame = null;
+        let installedGames = JSON.parse(localStorage.getItem('installedGames')) || [];
+        let currentCategory = 'all';
+
+        // Initialize the app
+        function init() {
+            renderFeaturedGames();
+            renderAllGames();
+            renderMyGames();
+            updateInstalledCount();
+            setupEventListeners();
+        }
+
+        // Set up event listeners
+        function setupEventListeners() {
+            // Navigation
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const pageId = link.getAttribute('data-page');
+                    showPage(pageId);
+                    
+                    // Update active nav link
+                    navLinks.forEach(nav => nav.classList.remove('active'));
+                    link.classList.add('active');
+                });
+            });
+
+            // User profile click (show login modal if not logged in)
+            userProfile.addEventListener('click', () => {
+                if (!currentUser) {
+                    showLoginModal();
+                } else {
+                    // In a real app, this would show user profile options
+                    alert(`Logged in as ${currentUser}`);
+                }
+            });
+
+            // Search functionality
+            searchInput.addEventListener('input', handleSearch);
+
+            // Category filters
+            categories.forEach(category => {
+                category.addEventListener('click', () => {
+                    const categoryName = category.getAttribute('data-category');
+                    filterGamesByCategory(categoryName);
+                    
+                    // Update active category
+                    categories.forEach(cat => cat.classList.remove('active'));
+                    category.classList.add('active');
+                });
+            });
+
+            // Close modals
+            closeModalButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    loginModal.style.display = 'none';
+                    gameModal.style.display = 'none';
+                });
+            });
+
+            // Login form submission
+            document.getElementById('login-form').addEventListener('submit', handleLogin);
+
+            // Modal install button
+            modalInstallBtn.addEventListener('click', handleModalInstall);
+        }
+
+        // Show specific page
+        function showPage(pageId) {
+            pages.forEach(page => page.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+        }
+
+        // Render featured games (first 6 games)
+        function renderFeaturedGames() {
+            featuredGamesGrid.innerHTML = '';
+            const featuredGames = games.slice(0, 6);
+            
+            featuredGames.forEach(game => {
+                const gameCard = createGameCard(game);
+                featuredGamesGrid.appendChild(gameCard);
+            });
+        }
+
+        // Render all games
+        function renderAllGames() {
+            allGamesGrid.innerHTML = '';
+            
+            games.forEach(game => {
+                const gameCard = createGameCard(game);
+                allGamesGrid.appendChild(gameCard);
+            });
+        }
+
+        // Render games for categories page
+        function renderCategoryGames() {
+            categoryGamesGrid.innerHTML = '';
+            
+            let filteredGames = games;
+            if (currentCategory !== 'all') {
+                filteredGames = games.filter(game => game.category === currentCategory);
+            }
+            
+            filteredGames.forEach(game => {
+                const gameCard = createGameCard(game);
+                categoryGamesGrid.appendChild(gameCard);
+            });
+        }
+
+        // Render my games (installed games)
+        function renderMyGames() {
+            myGamesGrid.innerHTML = '';
+            
+            if (installedGames.length === 0) {
+                myGamesGrid.innerHTML = '<p>You haven\'t installed any games yet. Browse our collection and install some games!</p>';
+                return;
+            }
+            
+            installedGames.forEach(gameId => {
+                const game = games.find(g => g.id === gameId);
+                if (game) {
+                    const myGameCard = createMyGameCard(game);
+                    myGamesGrid.appendChild(myGameCard);
+                }
+            });
+        }
+
+        // Create game card element
+        function createGameCard(game) {
+            const gameCard = document.createElement('div');
+            gameCard.className = 'game-card';
+            gameCard.setAttribute('data-id', game.id);
+            
+            const isInstalled = installedGames.includes(game.id);
+            const installButtonText = isInstalled ? 'Installed' : 'Install';
+            const installButtonClass = isInstalled ? 'install-btn installed' : 'install-btn';
+            
+            gameCard.innerHTML = `
+                <div class="game-image" style="background-image: url('${game.image}')"></div>
+                <div class="game-info">
+                    <h3 class="game-title">${game.title}</h3>
+                    <p class="game-description">${game.description}</p>
+                    <div class="game-meta">
+                        <div class="game-rating">
+                            <i class="fas fa-star"></i> ${game.rating}
+                        </div>
+                        <div class="game-price">${game.price}</div>
+                    </div>
+                    <button class="${installButtonClass}" data-id="${game.id}">${installButtonText}</button>
+                </div>
+            `;
+            
+            // Add event listeners
+            gameCard.addEventListener('click', (e) => {
+                if (!e.target.classList.contains('install-btn')) {
+                    showGameModal(game);
+                }
+            });
+            
+            const installBtn = gameCard.querySelector('.install-btn');
+            installBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                handleInstall(game.id);
+            });
+            
+            return gameCard;
+        }
+
+        // Create my game card element
+        function createMyGameCard(game) {
+            const myGameCard = document.createElement('div');
+            myGameCard.className = 'my-game-card';
+            myGameCard.setAttribute('data-id', game.id);
+            
+            myGameCard.innerHTML = `
+                <div class="my-game-image" style="background-image: url('${game.image}')"></div>
+                <div class="my-game-info">
+                    <h3 class="my-game-title">${game.title}</h3>
+                    <div class="my-game-actions">
+                        <button class="play-btn" data-id="${game.id}">Play</button>
+                        <button class="uninstall-btn" data-id="${game.id}">Uninstall</button>
+                    </div>
+                </div>
+            `;
+            
+            // Add event listeners
+            const playBtn = myGameCard.querySelector('.play-btn');
+            playBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                alert(`Starting ${game.title}...`);
+            });
+            
+            const uninstallBtn = myGameCard.querySelector('.uninstall-btn');
+            uninstallBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                handleUninstall(game.id);
+            });
+            
+            return myGameCard;
+        }
+
+        // Show game details modal
+        function showGameModal(game) {
+            currentGame = game;
+            
+            document.getElementById('modal-game-title').textContent = game.title;
+            document.getElementById('modal-game-full-title').textContent = game.title;
+            document.getElementById('modal-game-description').textContent = game.description;
+            document.getElementById('modal-game-rating').textContent = game.rating;
+            document.getElementById('modal-game-size').textContent = game.size;
+            document.getElementById('modal-game-downloads').textContent = game.downloads;
+            document.getElementById('modal-game-image').style.backgroundImage = `url('${game.image}')`;
+            
+            const isInstalled = installedGames.includes(game.id);
+            modalInstallBtn.textContent = isInstalled ? 'Installed' : 'Install';
+            modalInstallBtn.className = isInstalled ? 'modal-install-btn installed' : 'modal-install-btn';
+            
+            gameModal.style.display = 'block';
+        }
+
+        // Show login modal
+        function showLoginModal() {
+            loginModal.style.display = 'block';
+        }
+
+        // Handle login form submission
+        function handleLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            
+            // Simple validation
+            if (email && password) {
+                currentUser = email;
+                userProfile.querySelector('span').textContent = email.split('@')[0];
+                loginModal.style.display = 'none';
+                alert('Login successful!');
+            } else {
+                alert('Please enter both email and password.');
+            }
+        }
+
+        // Handle game installation
+        function handleInstall(gameId) {
+            if (installedGames.includes(gameId)) {
+                alert('This game is already installed!');
+                return;
+            }
+            
+            const game = games.find(g => g.id === gameId);
+            currentGame = game;
+            
+            // Show installation overlay
+            installationOverlay.style.display = 'flex';
+            installationText.textContent = `Installing ${game.title}...`;
+            
+            // Simulate installation progress
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += Math.random() * 10;
+                if (progress >= 100) {
+                    progress = 100;
+                    clearInterval(interval);
+                    
+                    // Complete installation
+                    installedGames.push(gameId);
+                    localStorage.setItem('installedGames', JSON.stringify(installedGames));
+                    
+                    setTimeout(() => {
+                        installationOverlay.style.display = 'none';
+                        updateGameButtons(gameId);
+                        renderMyGames();
+                        updateInstalledCount();
+                        alert(`${game.title} has been successfully installed!`);
+                    }, 500);
+                }
+                
+                installationProgressBar.style.width = `${progress}%`;
+                installationPercentage.textContent = `${Math.round(progress)}%`;
+            }, 200);
+        }
+
+        // Handle game uninstallation
+        function handleUninstall(gameId) {
+            const game = games.find(g => g.id === gameId);
+            const confirmUninstall = confirm(`Are you sure you want to uninstall ${game.title}?`);
+            
+            if (confirmUninstall) {
+                installedGames = installedGames.filter(id => id !== gameId);
+                localStorage.setItem('installedGames', JSON.stringify(installedGames));
+                
+                updateGameButtons(gameId);
+                renderMyGames();
+                updateInstalledCount();
+                
+                alert(`${game.title} has been uninstalled.`);
+            }
+        }
+
+        // Handle modal install button
+        function handleModalInstall() {
+            if (currentGame) {
+                if (installedGames.includes(currentGame.id)) {
+                    alert('This game is already installed!');
+                } else {
+                    gameModal.style.display = 'none';
+                    handleInstall(currentGame.id);
+                }
+            }
+        }
+
+        // Update install buttons for a specific game
+        function updateGameButtons(gameId) {
+            const isInstalled = installedGames.includes(gameId);
+            const installButtons = document.querySelectorAll(`.install-btn[data-id="${gameId}"]`);
+            const modalInstallBtn = document.getElementById('modal-install-btn');
+            
+            installButtons.forEach(button => {
+                button.textContent = isInstalled ? 'Installed' : 'Install';
+                button.className = isInstalled ? 'install-btn installed' : 'install-btn';
+            });
+            
+            if (modalInstallBtn && currentGame && currentGame.id === gameId) {
+                modalInstallBtn.textContent = isInstalled ? 'Installed' : 'Install';
+                modalInstallBtn.className = isInstalled ? 'modal-install-btn installed' : 'modal-install-btn';
+            }
+        }
+
+        // Update installed games count
+        function updateInstalledCount() {
+            installedCount.textContent = installedGames.length;
+        }
+
+        // Filter games by category
+        function filterGamesByCategory(category) {
+            currentCategory = category;
+            renderCategoryGames();
+        }
+
+        // Handle search functionality
+        function handleSearch() {
+            const searchTerm = searchInput.value.toLowerCase();
+            
+            if (searchTerm.length < 2) {
+                // If search term is too short, show all games
+                if (document.getElementById('categories').classList.contains('active')) {
+                    renderCategoryGames();
+                } else {
+                    renderAllGames();
+                }
+                return;
+            }
+            
+            const filteredGames = games.filter(game => 
+                game.title.toLowerCase().includes(searchTerm) || 
+                game.description.toLowerCase().includes(searchTerm) ||
+                game.category.toLowerCase().includes(searchTerm)
+            );
+            
+            // Update the appropriate grid based on current page
+            if (document.getElementById('categories').classList.contains('active')) {
+                categoryGamesGrid.innerHTML = '';
+                filteredGames.forEach(game => {
+                    const gameCard = createGameCard(game);
+                    categoryGamesGrid.appendChild(gameCard);
+                });
+            } else {
+                allGamesGrid.innerHTML = '';
+                filteredGames.forEach(game => {
+                    const gameCard = createGameCard(game);
+                    allGamesGrid.appendChild(gameCard);
+                });
+            }
+        }
+
+        // Initialize the app
+        init();
+    </script>
+</body>
+</html>
